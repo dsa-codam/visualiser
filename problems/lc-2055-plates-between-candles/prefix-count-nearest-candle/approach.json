@@ -1,0 +1,27 @@
+{
+  "order": 1,
+  "name": "Prefix count + nearest candle",
+  "pattern": "Prefix sum",
+  "ds": ["Array"],
+  "time": "O(n + q)",
+  "space": "O(n)",
+  "whenToUse": "Many range questions on the same string, where the answer depends on how many things lie between two markers. Precompute the count and the nearest marker on each side once, then answer every query with a few array reads.",
+  "card": {
+    "signals": "many queries [left, right] on the same string, and each answer is a count of plates inside a part of the range.",
+    "pattern": "a prefix count of plates, plus two helper arrays with the nearest candle on the left and on the right. Each query finds its first and last candle in O(1) and subtracts two prefix counts. O(n + q) time.",
+    "coreIdea": "A plate counts only when it lies between the first and the last candle of the range. right_candle[left] gives the first candle, left_candle[right] gives the last one, and pre[last] − pre[first] counts the plates between them.",
+    "variant": "inclusive prefix count (pre[i] counts s[0..i]) combined with nearest-marker arrays. Subtracting pre[first] is safe because s[first] is a candle, so it adds no plate."
+  },
+  "invariant": "pre[i] = plates in s[0..i]; left_candle[i] = largest candle index ≤ i; right_candle[i] = smallest candle index ≥ i (−1 if none).",
+  "phases": { "init": "start", "build": "left → right", "back": "right → left", "query": "query", "return": "done" },
+  "legend": [
+    { "swatch": "ptr-front", "text": "i: the position being read; right: end of the query" },
+    { "swatch": "ptr-back", "text": "left: start of the query" },
+    { "swatch": "current", "text": "the cells read in this step" },
+    { "swatch": "new", "text": "the helper cell just written" },
+    { "swatch": "zero", "text": "not written yet" },
+    { "swatch": "band-window", "text": "the query range" },
+    { "swatch": "band-best", "text": "from the first to the last candle: the plates that count" }
+  ],
+  "accepted": ["python", "cpp", "c"]
+}

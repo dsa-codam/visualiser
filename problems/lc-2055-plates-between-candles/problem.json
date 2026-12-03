@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "title": "Plates Between Candles",
+  "source": { "site": "LeetCode", "id": "2055", "url": "https://leetcode.com/problems/plates-between-candles/" },
+  "difficulty": "Medium",
+  "nMax": 100000,
+  "signature": {
+    "python": "platesBetweenCandles",
+    "cpp": "platesBetweenCandles",
+    "c": "platesBetweenCandles",
+    "params": [{ "name": "s", "type": "string" }, { "name": "queries", "type": "int[][]" }],
+    "returns": "int[]"
+  },
+  "constraints": [
+    {
+      "text": "3 ≤ s.length ≤ 10⁵, 1 ≤ queries.length ≤ 10⁵",
+      "meaning": "Up to 100,000 characters and 100,000 queries.",
+      "impact": "Walking through every query from scratch is O(n · q) ≈ 10¹⁰ iterations: far too slow. Build helper arrays once in O(n), then answer each query in O(1)."
+    },
+    {
+      "text": "s consists of '*' and '|' characters",
+      "meaning": "Every position is either a plate ('*') or a candle ('|').",
+      "impact": "One check per character is enough: if it is not a plate, it is a candle."
+    },
+    {
+      "text": "queries[i].length == 2, 0 ≤ leftᵢ ≤ rightᵢ < s.length",
+      "meaning": "Every query is a valid range [left, right]; left = right is allowed.",
+      "impact": "No range check is needed. A range can still have no candle or only one candle inside: then the answer is 0. The count is at most n < 10⁵: int is enough."
+    }
+  ],
+  "bruteForce": {
+    "summary": "for every query, walk from left to find the first candle, walk from right to find the last candle, then count the plates between them. A long query walks up to n positions: O(n · q) in total."
+  },
+  "examples": [
+    { "id": "lc1", "label": "LC 1: \"**|**|***|\", two queries", "kind": "main",
+      "args": { "s": "**|**|***|", "queries": [[2, 5], [5, 9]] }, "expected": [2, 3] },
+    { "id": "mixed", "label": "Plates at the edges, one-candle range", "kind": "main",
+      "args": { "s": "*|**|*|**", "queries": [[0, 8], [1, 3], [2, 5], [7, 8]] } },
+    { "id": "nocandle", "label": "No candles: \"***\"", "kind": "edge",
+      "args": { "s": "***", "queries": [[0, 2]] } },
+    { "id": "nocandle2", "label": "Only candles: \"|||\"", "kind": "edge",
+      "args": { "s": "|||", "queries": [[0, 2], [1, 1]] } }
+  ]
+}

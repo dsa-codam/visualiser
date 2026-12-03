@@ -19,5 +19,5 @@
     { "swatch": "current", "text": "nums[i]: the new number" },
     { "swatch": "band-window", "text": "nums[0..i]: the numbers in total" }
   ],
-  "accepted": []
+  "accepted": ["python", "cpp", "c"]
 }

@@ -22,5 +22,5 @@
     { "swatch": "zero", "text": "pre slot not written yet (dashed)" },
     { "swatch": "band-window", "text": "nums[left..right] and the two pre cells that give its sum" }
   ],
-  "accepted": []
+  "accepted": ["python", "cpp", "c"]
 }

@@ -22,5 +22,5 @@
     { "swatch": "band-window", "text": "the pair or the range being checked" },
     { "swatch": "band-bad", "text": "a bad pair, or a range with a bad pair inside" }
   ],
-  "accepted": []
+  "accepted": ["python", "cpp", "c"]
 }

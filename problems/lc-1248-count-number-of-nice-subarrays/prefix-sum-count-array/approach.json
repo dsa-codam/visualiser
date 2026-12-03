@@ -20,5 +20,5 @@
     { "swatch": "new", "text": "cnt[odd]: the slot just increased" },
     { "swatch": "band-window", "text": "nums[0..i]: the prefix" }
   ],
-  "accepted": []
+  "accepted": ["python", "cpp", "c"]
 }

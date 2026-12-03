@@ -21,5 +21,5 @@
     { "swatch": "band-window", "text": "open hours for the current closing hour" },
     { "swatch": "band-best", "text": "open hours for best_hour" }
   ],
-  "accepted": []
+  "accepted": ["python", "cpp", "c"]
 }

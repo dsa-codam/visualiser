@@ -24,5 +24,5 @@
     { "swatch": "band-best", "text": "placed zone (write, end]" },
     { "swatch": "band-gap", "text": "free slots (p1, write]" }
   ],
-  "accepted": []
+  "accepted": ["python", "cpp", "c"]
 }

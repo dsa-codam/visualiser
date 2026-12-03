@@ -24,5 +24,5 @@
     { "swatch": "out", "text": "left the window for good" },
     { "swatch": "bar", "text": "longest good window so far (cells turn green at the end)" }
   ],
-  "accepted": []
+  "accepted": ["python", "cpp", "c"]
 }

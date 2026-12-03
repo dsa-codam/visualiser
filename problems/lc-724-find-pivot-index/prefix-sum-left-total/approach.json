@@ -20,5 +20,5 @@
     { "swatch": "band-window", "text": "the left side, nums[0..i − 1]" },
     { "swatch": "best", "text": "the pivot" }
   ],
-  "accepted": []
+  "accepted": ["python", "cpp", "c"]
 }

@@ -17,7 +17,7 @@ VIZ.canvas.register("lc-3152-special-array-ii/prefix-count-bad-pairs", /* LC 315
     const h2 = host("pre <small>(pre[i] = bad pairs inside nums[0..i])</small>");
     const h3 = host("queries → answer");
     ctx.row1 = new VIZ.ArrayRow(h1, a.nums, { roles: ["back", "front"] });
-    ctx.row2 = new VIZ.ArrayRow(h2, a.nums.map(() => 0), { roles: [] });
+    ctx.row2 = new VIZ.ArrayRow(h2, a.nums.map(() => 0), { roles: [], bands: false });
     ctx.qhost = h3;
   },
 
@@ -44,7 +44,7 @@ VIZ.canvas.register("lc-3152-special-array-ii/prefix-count-bad-pairs", /* LC 315
     const key = cells.length;
     if (!ctx.row3 || ctx.row3Len !== key) {
       ctx.qhost.innerHTML = "";
-      ctx.row3 = new VIZ.ArrayRow(ctx.qhost, cells, { roles: [] });
+      ctx.row3 = new VIZ.ArrayRow(ctx.qhost, cells, { roles: [], bands: false });
       ctx.row3Len = key;
     }
     const cls3 = {};

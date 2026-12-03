@@ -16,7 +16,7 @@
     const h1 = host("code <small>(circular: after the last index comes 0)</small>");
     const h2 = host("result <small>(result[i] = sum of the window of code[i])</small>");
     ctx.row1 = new VIZ.ArrayRow(h1, a.code, { roles: ["back", "front"] });
-    ctx.row2 = new VIZ.ArrayRow(h2, a.code.map(() => 0), { roles: [] });
+    ctx.row2 = new VIZ.ArrayRow(h2, a.code.map(() => 0), { roles: [], bands: false });
   },
 
   render(step, ctx) {

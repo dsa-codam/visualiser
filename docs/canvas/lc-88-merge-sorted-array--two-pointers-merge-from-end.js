@@ -16,7 +16,7 @@ VIZ.canvas.register("lc-88-merge-sorted-array/two-pointers-merge-from-end", /* L
     const h1 = host(`nums1 <small>(m = ${a.m}, length ${a.nums1.length})</small>`);
     const h2 = host(`nums2 <small>(n = ${a.n})</small>`);
     ctx.row1 = new VIZ.ArrayRow(h1, a.nums1, { roles: ["back", "front"] });
-    ctx.row2 = new VIZ.ArrayRow(h2, a.nums2, { roles: ["front"] });
+    ctx.row2 = new VIZ.ArrayRow(h2, a.nums2, { roles: ["front"], bands: false });
   },
 
   render(step, ctx) {

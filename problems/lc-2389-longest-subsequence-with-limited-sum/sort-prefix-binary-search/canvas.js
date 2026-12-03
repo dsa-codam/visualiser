@@ -17,10 +17,10 @@
     const h2 = host("pre <small>(pre[c] = sum of the c smallest numbers)</small>");
     const h3 = host("queries");
     const h4 = host("answer");
-    ctx.row1 = new VIZ.ArrayRow(h1, a.nums, { roles: ["front"] });
+    ctx.row1 = new VIZ.ArrayRow(h1, a.nums, { roles: ["front"], bands: false });
     ctx.row2 = new VIZ.ArrayRow(h2, new Array(a.nums.length + 1).fill(0), { roles: ["back", "front", "mid"] });
-    ctx.row3 = new VIZ.ArrayRow(h3, a.queries, { roles: ["front"] });
-    ctx.row4 = new VIZ.ArrayRow(h4, a.queries.map(() => 0), { roles: [] });
+    ctx.row3 = new VIZ.ArrayRow(h3, a.queries, { roles: ["front"], bands: false });
+    ctx.row4 = new VIZ.ArrayRow(h4, a.queries.map(() => 0), { roles: [], bands: false });
   },
 
   render(step, ctx) {

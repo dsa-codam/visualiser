@@ -16,7 +16,7 @@
     const h1 = host("nums");
     const h2 = host("avgs <small>(avgs[center] = total / (2k + 1), whole part only)</small>");
     ctx.row1 = new VIZ.ArrayRow(h1, a.nums, { roles: ["back", "front", "mid"], measure: true });
-    ctx.row2 = new VIZ.ArrayRow(h2, a.nums.map(() => -1), { roles: [] });
+    ctx.row2 = new VIZ.ArrayRow(h2, a.nums.map(() => -1), { roles: [], bands: false });
   },
 
   render(step, ctx) {

@@ -38,8 +38,10 @@
     /**
      * @param host     element to draw into (its width decides the cell size)
      * @param values   initial values (length n, 0..20)
-     * @param opts     { roles: ["back","front"], bar: true|false, measure: true|false, minWidth }
+     * @param opts     { roles: ["back","front"], bar: true|false, measure: true|false, bands: true|false, minWidth }
      *                 measure: reserve a lane for update({ measure }) on every step, so rows never jump
+     *                 bands: false → the row never shows bands or a swap arc, so it reserves no lane above
+     *                 the indices (ADR 034). Default true.
      */
     constructor(host, values, opts = {}) {
       this.host = host;
@@ -47,6 +49,7 @@
       this.roles = opts.roles || ["back", "front"];
       this.hasBar = !!opts.bar;
       this.hasMeasure = !!opts.measure;
+      this.hasBands = opts.bands !== false;
       this.build();
     }
 
@@ -60,12 +63,13 @@
       this.size = size;
       // top to bottom: band labels · measure lane (optional) · swap arc · indices · cells · pointers · best bar
       const lane = this.hasMeasure ? cssNum("--measure-lane", 44) : 0;
-      const idxTop = 20 + lane;
-      const cellTop = 40 + lane;
+      const top = this.hasBands ? 20 : 0;  // band labels and the swap arc live here (ADR 034)
+      const idxTop = top + lane;
+      const cellTop = top + 20 + lane;
       const ptrTop = cellTop + size + 6;
       const rows = this.roles.length;
       const barTop = ptrTop + rows * 26 + 8;
-      this.geo = { cellTop, idxTop, ptrTop, barTop, laneTop: 16 };
+      this.geo = { cellTop, idxTop, ptrTop, barTop, laneTop: Math.max(0, top - 4) };
 
       const track = el("div", "ar-track");
       track.style.width = n * pitch + "px";
@@ -172,6 +176,8 @@
         c.innerHTML = esc(arr[pos]) + (tags[pos] ? `<span class="tag">${esc(tags[pos])}</span>` : "");
       });
       // bands
+      if (!this.hasBands && ((s.bands && s.bands.length) || s.arc))
+        console.error("ArrayRow: update({ bands / arc }) needs a row built without { bands: false }; nothing drawn");
       const used = new Set();
       let bandExtra = 0; // extra height of a wrapped band label; the row moves down to make room for it
       const place = (band, from, to, cut) => {
@@ -181,7 +187,7 @@
         band.classList.toggle("cut-end", cut === "end");
         band.classList.toggle("cut-start", cut === "start");
       };
-      for (const b of s.bands || []) {
+      for (const b of this.hasBands ? s.bands || [] : []) {
         const e = this.bandEls[b.kind];
         const wraps = b.wrap && b.to < b.from;
         if (!e || (b.to < b.from && !wraps)) continue;
@@ -214,7 +220,7 @@
         }
       }
       // arc
-      if (s.arc && s.arc.to > s.arc.from) {
+      if (this.hasBands && s.arc && s.arc.to > s.arc.from) {
         this.arc.style.left = (s.arc.from + 0.5) * p + "px";
         this.arc.style.width = (s.arc.to - s.arc.from) * p + "px";
         this.arc.querySelector("span").textContent = s.arc.label || "";

@@ -16,7 +16,7 @@ VIZ.canvas.register("lc-1480-running-sum-of-1d-array/prefix-sum-array", /* LC 14
     };
     const h1 = host("nums");
     const h2 = host("result <small>(result[i] = nums[0] + … + nums[i])</small>");
-    ctx.row1 = new VIZ.ArrayRow(h1, a.nums, { roles: ["front"] });
+    ctx.row1 = new VIZ.ArrayRow(h1, a.nums, { roles: ["front"], bands: false });
     ctx.row2 = new VIZ.ArrayRow(h2, a.nums.map(() => 0), { roles: ["front"] });
   },
 

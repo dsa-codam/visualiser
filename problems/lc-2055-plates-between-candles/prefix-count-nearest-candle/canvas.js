@@ -15,9 +15,9 @@
     };
     const zeros = Array(n).fill(0);
     ctx.rowS = new VIZ.ArrayRow(host("s <small>(* plate, | candle)</small>"), a.s.split(""), { roles: ["back", "front"] });
-    ctx.rowPre = new VIZ.ArrayRow(host("pre <small>(plates inside s[0..i])</small>"), zeros, { roles: [] });
-    ctx.rowL = new VIZ.ArrayRow(host("left_candle <small>(i if s[i] is a candle, else the nearest candle to the left)</small>"), zeros, { roles: [] });
-    ctx.rowR = new VIZ.ArrayRow(host("right_candle <small>(i if s[i] is a candle, else the nearest candle to the right)</small>"), zeros, { roles: [] });
+    ctx.rowPre = new VIZ.ArrayRow(host("pre <small>(plates inside s[0..i])</small>"), zeros, { roles: [], bands: false });
+    ctx.rowL = new VIZ.ArrayRow(host("left_candle <small>(i if s[i] is a candle, else the nearest candle to the left)</small>"), zeros, { roles: [], bands: false });
+    ctx.rowR = new VIZ.ArrayRow(host("right_candle <small>(i if s[i] is a candle, else the nearest candle to the right)</small>"), zeros, { roles: [], bands: false });
     ctx.qhost = host("queries → answer");
   },
 
@@ -39,7 +39,7 @@
 
     // queries and their answers as one row of "[a,b] → 2" cells
     const cells = s.queries.map((q, k) => (k < s.answer.length ? `${q} → ${s.answer[k]}` : q));
-    if (!ctx.rowQ) ctx.rowQ = new VIZ.ArrayRow(ctx.qhost, cells, { roles: [] });
+    if (!ctx.rowQ) ctx.rowQ = new VIZ.ArrayRow(ctx.qhost, cells, { roles: [], bands: false });
     const clsQ = {};
     cells.forEach((c, k) => { clsQ[k] = k < s.answer.length ? "best" : "zero"; });
     if (s.phase === "query" && s.answer.length) clsQ[s.answer.length - 1] += " current";

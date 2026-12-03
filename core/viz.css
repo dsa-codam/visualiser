@@ -69,6 +69,8 @@ button:focus-visible, summary:focus-visible, a:focus-visible { outline: 2px soli
 .vz-aux > :only-child { grid-column: 1 / -1; }
 @media (max-width: 860px) { .vz-aux { grid-template-columns: minmax(0, 1fr); } }
 .vz-aux h3, .vz-canvas h3 { margin: 0 0 8px; font-size: 14px; }
+.vz-canvas h3 { margin-bottom: 2px; }
+.vz-canvas h3:not(:first-child) { margin-top: 36px; }  /* space between one array and the title of the next (ADR 034) */
 .vz-aux h3 small, .vz-canvas h3 small { color: var(--muted); font-weight: 400; }
 
 /* page layout (ADR 017): left = animation + code, right = variables, controls, caption */

@@ -11,6 +11,10 @@ schemaVersion: 1. All files are plain JSON (no comments, no trailing commas). Th
       // site: shown as "Open on <site>"; id: optional (shown as "LC 283"); short: optional prefix,
       // defaults LeetCode → LC, NeetCode → NC
   "difficulty": "Easy",                  // Easy | Medium | Hard
+  "summary": "...",                      // optional (ADR 035): what the task asks, in our own words, 2–4 short
+                                         // sentences. Only what we need to find; no hints to the solution, no
+                                         // obvious consequences of the rules. Never copy or closely paraphrase
+                                         // the statement. Missing → the page shows "In progress" + a GitHub link
   "nMax": 10000,                         // largest n from the constraints; highlights the rule-of-thumb row
   "signature": {
     "python": "moveZeroes", "cpp": "moveZeroes", "c": "moveZeroes",

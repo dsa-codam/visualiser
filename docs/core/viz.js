@@ -561,11 +561,22 @@
       <div class="vz-meta" id="vz-meta"></div>
       <div class="vz-approaches" id="vz-approaches" role="tablist" aria-label="Approaches"></div>
       <details class="panel" id="vz-compare" hidden><summary>Compare approaches</summary><div class="vz-table-wrap" id="vz-compare-body"></div></details>
+      <details class="panel" id="vz-task"><summary>The task in short</summary><div id="vz-task-body"></div></details>
       <details class="panel" id="vz-constraints"><summary>Constraints — what they tell you</summary><div id="vz-constraints-body"></div></details>
       <details class="panel" id="vz-card"><summary>Why this pattern?</summary><div id="vz-card-body"></div></details>
       <div class="vz-examples" id="vz-examples" role="group" aria-label="Example input"></div>
       ${body}`;
     const $ = (id) => document.getElementById(id);
+
+    // ---------- the task in short (problem level, ADR 035) ----------
+    (function task() {
+      const repo = S.repoUrl || "";
+      $("vz-task-body").innerHTML = P.summary
+        ? `<p>${esc(P.summary)}</p>`
+        : `<p class="vz-sub">Hey, I'm still working on this one. Join me if you like: write a short ` +
+          `description of the task and send it as a pull request on ` +
+          (repo ? `<a href="${esc(repo)}" target="_blank" rel="noopener">GitHub</a>` : "GitHub") + `.</p>`;
+    })();
 
     // ---------- constraints (problem level) ----------
     (function constraints() {

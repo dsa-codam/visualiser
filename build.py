@@ -785,7 +785,7 @@ def build_problem(pb, n_random):
         "schemaVersion": SCHEMA_VERSION,
         "problem": {
             "source": meta["source"], "title": meta["title"], "difficulty": meta["difficulty"], "nMax": meta["nMax"],
-            "constraints": meta["constraints"],
+            "constraints": meta["constraints"], "summary": meta.get("summary", ""),
             "bruteForce": {"summary": meta["bruteForce"].get("summary", ""), "opsUnit": meta["bruteForce"].get("opsUnit", "iterations"),
                            "code": brute_lines},
         },
@@ -904,7 +904,7 @@ def emit(pages, site):
             write(os.path.join(DOCS, rel), "/* Generated from problems/%s/%s/canvas.js */\nVIZ.canvas.register(%s, %s);\n"
                   % (name, a["id"], json.dumps(a["canvas"]), a.pop("_canvas_src")))
             tags.append('<script src="%s"></script>' % rel)
-        page["site"] = {k: site.get(k, "") for k in ("notionPatterns", "patternGuides", "dsGuides", "bigO")}
+        page["site"] = {k: site.get(k, "") for k in ("notionPatterns", "patternGuides", "dsGuides", "bigO", "repoUrl")}
         p = page["problem"]
         title = "%s · %s" % (source_label(p["source"]), p["title"]) if source_label(p["source"]) else p["title"]
         desc = "Step-by-step visualisation: " + "; ".join(a["name"] for a in page["approaches"])
